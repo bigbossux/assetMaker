@@ -52,6 +52,7 @@ Run the `setup` skill first (`"set up assetMaker"`). It will:
 | `setup` | First-time configuration, including the Replicate opt-in | free |
 | `brainstorm` | Conversational ideation to shape a concept before spending anything on a generation that might miss the mark | free |
 | `generate-asset` | Generate a new image, video, or audio/voice clip via Atlas Cloud, saved into a reusable asset library (or a separate folder for one-off images) | paid — always confirmed with you first |
+| `face-swap` | Swap a face from a source photo onto a target photo/video via Atlas Cloud (incl. Midjourney-backed models where available) — gated by a mandatory consent/rights check before any call | paid — always confirmed with you first |
 | `produce-movie` | Longer/multi-scene video: reusable characters+voices first, then a scenario you approve, then an optional storyboard preview, then per-scene generation, then free assembly | paid (per scene, all pre-approved) + free (assembly) |
 | `edit-video` | Reframe, resize, stitch, caption, or otherwise edit *existing* footage via Remotion/hyperframes | free |
 | `check-credits` | Shows your current Atlas Cloud balance and recent spend | free, read-only |
