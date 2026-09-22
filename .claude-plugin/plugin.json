@@ -1,12 +1,12 @@
 {
   "name": "asset-maker",
-  "version": "0.9.3",
-  "description": "Generate images, video, and audio via Atlas Cloud (with mandatory cost checks), and do free local video editing/reframing via Remotion + hyperframes.",
+  "version": "0.10.0",
+  "description": "Generate images, video, audio, logos, and brand identity briefs via Atlas Cloud (with mandatory cost checks and an optional Replicate fallback on low balance), and do free local video editing/reframing via Remotion + hyperframes.",
   "author": {
     "name": "Lukas Pajma"
   },
   "homepage": "https://github.com/bigbossux/assetMaker",
   "repository": "https://github.com/bigbossux/assetMaker",
   "license": "UNLICENSED",
-  "keywords": ["video", "image", "audio", "atlas-cloud", "remotion", "hyperframes", "generation"]
+  "keywords": ["video", "image", "audio", "logo", "brand-identity", "atlas-cloud", "replicate", "remotion", "hyperframes", "generation"]
 }

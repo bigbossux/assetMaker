@@ -75,6 +75,16 @@ curl -s -X POST "https://api.atlascloud.ai/api/v1/model/generateVideo" \
 
 **In Claude Code CLI or Desktop**, try `mcp__atlascloud__*` tools normally. If one returns "Invalid or expired API key" despite a good key (verify via the same curl above, using your shell's already-exported `$ATLASCLOUD_API_KEY`): this is a known Claude Desktop bug (stale/mangled `.mcp.json` env-var expansion — see `setup`'s Path A for detail). Don't loop on app restarts — fall back to direct `curl` calls for the rest of the session and tell the user the MCP connection needs a genuinely fresh chat to recover.
 
+## Fallback: Replicate when Atlas Cloud balance is insufficient
+
+If `atlas_get_balance` shows too little balance for the estimated cost (cost-discipline step 1 above), or the generation call itself fails on an insufficient-credit/balance error, and `REPLICATE_API_TOKEN` is configured (see `setup`), fall back to Replicate instead of stopping the task:
+
+1. Tell the user Atlas Cloud's balance is too low and that you're falling back to Replicate — it's a separate paid account with its own balance, so say so explicitly rather than silently swapping providers.
+2. Find a comparable model on Replicate for the same asset type (image/video/audio) via the `mcp__replicate__*` tools (search/list) — don't hardcode a specific model id, since Replicate's catalog changes; match capability (e.g. reference-image-conditioned generation, TTS voice) to what the Atlas Cloud call needed.
+3. Same cost discipline as Atlas Cloud applies: show the price confirmation block before generating, using Replicate's per-run pricing, and get explicit go-ahead — don't treat "we're already committed to generating this" as skipping the confirmation.
+4. Submit and poll the same way — Replicate predictions are also async; poll until `succeeded`/`failed`.
+5. If `REPLICATE_API_TOKEN` isn't configured, don't fall back silently or guess — tell the user Atlas Cloud's balance is too low and ask whether to enable Replicate (see `setup`'s Replicate section) or top up Atlas Cloud instead.
+
 ## Background rendering scripts (bash, not zsh)
 
 If you background a polling loop, avoid the variable name `status` in `zsh -ic` scripts — it's a zsh read-only special variable and will fail with `read-only variable: status`. Use a different name (e.g. `st`). When polling multiple predictions in one loop, double- and triple-check that each result is written under the correct ID's filename — a scoping bug here (writing the wrong prediction's result to the wrong file) is easy to introduce silently and will make you report the wrong output to the user. Verify by re-checking `data.id` in the file matches the ID you intended before trusting it.

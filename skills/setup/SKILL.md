@@ -77,9 +77,9 @@ Path B2 is more setup but gives real tool-calling through Cowork's native MCP UI
 
 ## 3. Replicate (optional, opt-in — off by default)
 
-Replicate gives access to additional third-party models beyond Atlas Cloud's catalog, but it's a separate paid account and API surface. **Do not enable this automatically.** Ask the user explicitly:
+Replicate gives access to additional third-party models beyond Atlas Cloud's catalog, and — once enabled — `generate-asset` (and skills that depend on it, like `logo-generator`) automatically fall back to it when Atlas Cloud's balance is too low for a generation, instead of just stopping. It's still a separate paid account and API surface with its own balance. **Do not enable this automatically.** Ask the user explicitly:
 
-> "Do you want to enable Replicate as an additional model source? It's optional — Atlas Cloud alone covers image/video/audio generation. Only enable this if you specifically want access to Replicate-hosted models."
+> "Do you want to enable Replicate? It's optional — Atlas Cloud alone covers image/video/audio generation. Enabling it does two things: gives access to Replicate-hosted models, and lets generation automatically fall back to Replicate if Atlas Cloud's balance runs out mid-project."
 
 - **If no** (default): do nothing further. Do not add a `replicate` entry to `.mcp.json`, do not mention it again unless asked.
 - **If yes**:

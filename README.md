@@ -5,7 +5,8 @@ A Claude Code / Claude Desktop plugin for generating and editing image, video, a
 - **Generation** (paid): Atlas Cloud, across image/video/audio models — Claude surveys available models and their pricing per request rather than defaulting to one, and always checks your balance and confirms estimated cost with you before submitting a generation.
 - **Preview before you pay for video**: a storyboard (cheap still images) is always offered before a multi-scene video's actual renders, and any voice is generated and confirmed by you *before* it's used in a video generation.
 - **Editing** (free): Remotion + hyperframes, run locally — reframing/resizing, stitching clips together, muxing audio, captions. No API cost for anything that doesn't need new pixels generated.
-- **Replicate**: optional, off by default. You choose whether to enable it during setup.
+- **Logos & brand identity**: a free visual-identity brief (`brand-identity`), and paid SVG logo + showcase-image generation (`logo-generator`) that reuses the same Atlas Cloud cost discipline as everything else.
+- **Replicate**: optional, off by default. You choose whether to enable it during setup — once enabled, generation automatically falls back to it if Atlas Cloud's balance runs out mid-project, instead of just stopping.
 
 ## Install
 
@@ -51,7 +52,9 @@ Run the `setup` skill first (`"set up assetMaker"`). It will:
 |---|---|---|
 | `setup` | First-time configuration, including the Replicate opt-in | free |
 | `brainstorm` | Conversational ideation to shape a concept before spending anything on a generation that might miss the mark | free |
-| `generate-asset` | Generate a new image, video, or audio/voice clip via Atlas Cloud, saved into a reusable asset library (or a separate folder for one-off images) | paid — always confirmed with you first |
+| `generate-asset` | Generate a new image, video, or audio/voice clip via Atlas Cloud (falls back to Replicate if enabled and Atlas Cloud's balance is too low), saved into a reusable asset library (or a separate folder for one-off images) | paid — always confirmed with you first |
+| `logo-generator` | SVG logo concepts (free) plus high-end showcase renders across 12 background styles via Atlas Cloud/Replicate (paid) | free (SVG) + paid (showcase renders) |
+| `brand-identity` | Visual identity brief — logo direction, color palette, typography, imagery style — that feeds `logo-generator` | free |
 | `produce-movie` | Longer/multi-scene video: reusable characters+voices first, then a scenario you approve, then an optional storyboard preview, then per-scene generation, then free assembly | paid (per scene, all pre-approved) + free (assembly) |
 | `edit-video` | Reframe, resize, stitch, caption, or otherwise edit *existing* footage via Remotion/hyperframes | free |
 | `check-credits` | Shows your current Atlas Cloud balance and recent spend | free, read-only |
@@ -66,7 +69,7 @@ Atlas Cloud's API is read-only for billing — there's no way to add credit prog
 | Variable | Required | Purpose |
 |---|---|---|
 | `ATLASCLOUD_API_KEY` | Yes | Atlas Cloud generation (image/video/audio) |
-| `REPLICATE_API_TOKEN` | Only if you opt in during setup | Additional Replicate-hosted models |
+| `REPLICATE_API_TOKEN` | Only if you opt in during setup | Additional Replicate-hosted models, and automatic fallback generation when Atlas Cloud's balance is insufficient |
 
 **How you set these depends on which Claude surface you're using:**
 
